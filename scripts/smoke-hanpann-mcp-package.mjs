@@ -16,7 +16,11 @@ const packageRoot = root;
 const packOutput = join(root, 'output', 'npm-packages');
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error('npm_execpath is unavailable. Run this smoke test through npm.');
-const runNpm = (args, options) => run(process.execPath, [npmCli, ...args], { timeout: 120_000, ...options });
+// `npm publish --dry-run` runs this script through prepublishOnly with
+// npm_config_dry_run=true in the environment. Nested `npm pack`/`npm install`
+// would inherit it, write nothing, and let a stale tarball pass the checks.
+const npmEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^npm_config_dry_run$/i.test(key)));
+const runNpm = (args, options) => run(process.execPath, [npmCli, ...args], { timeout: 120_000, env: npmEnv, ...options });
 const expectedTools = [
     'hanpann_catalog', 'hanpann_create_game', 'hanpann_package',
     'hanpann_preview', 'hanpann_test', 'hanpann_validate',
@@ -135,6 +139,8 @@ async function verifyConnection({ profile, server, cwd, workspace, gameId }) {
     }
 }
 
+// Start from an empty pack directory so only a tarball produced by this run can be verified.
+await rm(packOutput, { recursive: true, force: true });
 await mkdir(packOutput, { recursive: true });
 const packageManifest = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
 const registryPackage = process.argv.includes('--published')

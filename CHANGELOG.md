@@ -14,6 +14,10 @@ Patch release from the first real Claude Code host verification of 0.2.0 on Wind
 - `hanpann_package` results report `moveMethod`: `rename`, `copy` (locked build directory, with `moveFallback.renameError` and whether the temporary directory was removed) or `reused` (an identical package already existed).
 - Regression tests for the copy fallback and for `moveMethod` on first and repeated packaging.
 
+### Release tooling
+
+- The tarball smoke test now works under `npm publish --dry-run`. Its nested `npm pack`/`npm install` no longer inherit `npm_config_dry_run`, and it empties `output/npm-packages` first, so a stale tarball can no longer pass the checks.
+
 ### Documentation
 
 - Windows `npx` note: inside this repository the package name matches the workspace, so `npx hanpann-mcp` resolves the unbuilt local package and the stdio server exits immediately (`CONNECTION_CLOSED`). Start it from another directory, for example `cmd /c "cd /d %TEMP% && npx -y hanpann-mcp@0.2.1"`, or use the built `dist/index.js` entrypoint.
