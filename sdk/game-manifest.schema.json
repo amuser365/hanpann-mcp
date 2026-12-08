@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.hanpann.com/schemas/game-manifest-v1.json",
+  "title": "Hanpann Game Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifestVersion", "id", "name", "description", "guide", "category", "icon", "image"],
+  "properties": {
+    "manifestVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
+    "name": { "$ref": "#/$defs/localized" },
+    "description": { "$ref": "#/$defs/localized" },
+    "guide": { "$ref": "#/$defs/localized" },
+    "category": { "enum": ["puzzle", "arcade", "strategy", "chance"] },
+    "icon": { "type": "string", "minLength": 1, "maxLength": 4 },
+    "image": { "type": "string", "pattern": "^/images/cards/[a-z0-9-]+\\.(?:svg|png|webp|jpe?g)$" },
+    "indexable": { "type": "boolean", "default": false },
+    "updated": { "type": "string", "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$" },
+    "related": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" }, "uniqueItems": true, "maxItems": 6 }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ko", "en"],
+      "properties": {
+        "ko": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "en": { "type": "string", "minLength": 1, "maxLength": 240 }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "hanpann-mcp",
+  "version": "0.2.0",
+  "description": "Local MCP tools to create, validate, preview, test and package Hanpann browser games.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hanpann contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amuser365/hanpann-mcp.git"
+  },
+  "homepage": "https://github.com/amuser365/hanpann-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/amuser365/hanpann-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "hanpann",
+    "game-development",
+    "html5",
+    "ai",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "hanpann-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "sdk/game-manifest.schema.json",
+    "README.md",
+    "README.ko.md",
+    "ROADMAP.md",
+    "docs/CLIENT_SETUP.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build",
+    "test": "node --test tests/*.test.mjs",
+    "check:release": "npm test && npm run build && npm run mcp:package-smoke && npm audit --audit-level=high",
+    "prepublishOnly": "npm run check:release",
+    "dev": "vite --host 127.0.0.1",
+    "predev": "node scripts/sync-sdk-games.mjs",
+    "sdk:create": "node scripts/create-sdk-game.mjs",
+    "sdk:check": "node scripts/check-sdk-game.mjs",
+    "sdk:sync": "node scripts/sync-sdk-games.mjs",
+    "sdk:preview": "node scripts/preview-sdk-game.mjs",
+    "sdk:test": "node scripts/test-sdk-game.mjs",
+    "sdk:package": "node scripts/package-sdk-game.mjs",
+    "mcp:serve": "node dist/index.js",
+    "mcp:package-smoke": "node scripts/smoke-hanpann-mcp-package.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "esbuild": "^0.25.12",
+    "vite": "^7.3.0"
+  }
+}

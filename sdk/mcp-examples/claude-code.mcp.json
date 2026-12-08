@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hanpann-creator": {
+      "type": "stdio",
+      "command": "__NODE_EXECUTABLE__",
+      "args": ["__MCP_INSTALL_ROOT__/node_modules/hanpann-mcp/dist/index.js"],
+      "env": {
+        "HANPANN_ROOT": "__HANPANN_ROOT__"
+      }
+    }
+  }
+}

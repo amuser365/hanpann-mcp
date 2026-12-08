@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Hanpann SDK Preview</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/sdk/preview.css" />
+</head>
+<body>
+    <main class="preview-shell">
+        <header class="preview-header">
+            <div>
+                <p class="preview-eyebrow">HANPANN CREATOR SDK</p>
+                <h1 id="preview-title">게임 불러오는 중</h1>
+                <p id="preview-description">운영 기록과 분리된 로컬 미리보기입니다.</p>
+            </div>
+            <div class="preview-actions" aria-label="미리보기 도구">
+                <button type="button" data-preview-action="desktop" aria-pressed="true">데스크톱</button>
+                <button type="button" data-preview-action="mobile" aria-pressed="false">390px</button>
+                <button type="button" data-preview-action="pause">일시정지</button>
+                <button type="button" data-preview-action="restart">새 게임</button>
+            </div>
+        </header>
+
+        <section class="preview-workspace">
+            <div id="preview-viewport" class="preview-viewport" data-size="desktop">
+                <div id="preview-game" class="preview-game" aria-live="polite">
+                    <p>게임 모듈을 불러오고 있습니다…</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-inspector" aria-label="SDK 검사 상태">
+            <div>
+                <strong>상태</strong>
+                <span id="preview-status">로딩 중</span>
+            </div>
+            <div>
+                <strong>저장 검사</strong>
+                <span id="preview-serialization">대기 중</span>
+            </div>
+            <details>
+                <summary>현재 GameState</summary>
+                <pre id="preview-state">{}</pre>
+            </details>
+        </section>
+
+        <section id="preview-errors" class="preview-errors" hidden aria-live="assertive">
+            <h2>미리보기 오류</h2>
+            <pre id="preview-error-text"></pre>
+        </section>
+    </main>
+    <script type="module" src="/sdk/preview.js"></script>
+</body>
+</html>
