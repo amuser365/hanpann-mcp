@@ -16,7 +16,11 @@ const packageRoot = root;
 const packOutput = join(root, 'output', 'npm-packages');
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error('npm_execpath is unavailable. Run this smoke test through npm.');
-const runNpm = (args, options) => run(process.execPath, [npmCli, ...args], { timeout: 120_000, ...options });
+// `npm publish --dry-run` runs this script through prepublishOnly with
+// npm_config_dry_run=true in the environment. Nested `npm pack`/`npm install`
+// would inherit it, write nothing, and let a stale tarball pass the checks.
+const npmEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^npm_config_dry_run$/i.test(key)));
+const runNpm = (args, options) => run(process.execPath, [npmCli, ...args], { timeout: 120_000, env: npmEnv, ...options });
 const expectedTools = [
     'hanpann_catalog', 'hanpann_create_game', 'hanpann_package',
     'hanpann_preview', 'hanpann_test', 'hanpann_validate',
@@ -84,7 +88,7 @@ async function verifyConnection({ profile, server, cwd, workspace, gameId }) {
     });
     let stderr = '';
     transport.stderr?.on('data', (chunk) => { stderr = (stderr + chunk.toString()).slice(-8192); });
-    const client = new Client({ name: `hanpann-${profile}-smoke`, version: '0.2.0' });
+    const client = new Client({ name: `hanpann-${profile}-smoke`, version: '0.2.1' });
     try {
         await client.connect(transport, { timeout: 15_000 });
         const listed = await client.listTools();
@@ -98,7 +102,7 @@ async function verifyConnection({ profile, server, cwd, workspace, gameId }) {
 
         const catalog = await call('hanpann_catalog', { include_games: false });
         assert.equal(catalog.sdkVersion, '1.0.0');
-        assert.equal(catalog.mcpVersion, '0.2.0');
+        assert.equal(catalog.mcpVersion, '0.2.1');
         assert.deepEqual(catalog.templates, ['native-basic']);
         const createArgs = {
             game_id: gameId, name_ko: '클라이언트 탭', name_en: 'Client Tap',
@@ -135,6 +139,8 @@ async function verifyConnection({ profile, server, cwd, workspace, gameId }) {
     }
 }
 
+// Start from an empty pack directory so only a tarball produced by this run can be verified.
+await rm(packOutput, { recursive: true, force: true });
 await mkdir(packOutput, { recursive: true });
 const packageManifest = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
 const registryPackage = process.argv.includes('--published')

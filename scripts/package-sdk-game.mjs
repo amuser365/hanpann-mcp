@@ -16,7 +16,43 @@ const SECRET_CONTENT = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_PACKAGE_BYTES = 25 * 1024 * 1024;
 
+const LOCKED_CODES = new Set(['EPERM', 'EACCES', 'EBUSY']);
+const RENAME_RETRY_DELAYS_MS = [50, 100, 200, 400];
+
 function sha256(buffer) { return createHash('sha256').update(buffer).digest('hex'); }
+const delay = (ms) => new Promise((resolveDelay) => setTimeout(resolveDelay, ms));
+
+// On Windows a directory cannot be renamed while any handle is open inside it.
+// File watchers (for example a running Vite preview watching the project root)
+// and antivirus scanners hold such handles, so retry briefly and then fall back
+// to copy-and-delete, which works while the source is being watched.
+export async function moveDirectory(source, destination, { renameFn = rename } = {}) {
+    let lastError;
+    for (const wait of [0, ...RENAME_RETRY_DELAYS_MS]) {
+        if (wait) await delay(wait);
+        try {
+            await renameFn(source, destination);
+            return { method: 'rename' };
+        } catch (error) {
+            if (!LOCKED_CODES.has(error?.code)) throw error;
+            lastError = error;
+        }
+    }
+    try {
+        await cp(source, destination, { recursive: true, errorOnExist: true, force: false });
+    } catch (error) {
+        await rm(destination, { recursive: true, force: true });
+        error.message = `${error.message} (copy fallback after rename failed: ${lastError.code})`;
+        throw error;
+    }
+    let sourceRemoved = true;
+    try {
+        await rm(source, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    } catch {
+        sourceRemoved = false;
+    }
+    return { method: 'copy', renameError: lastError.code, sourceRemoved };
+}
 function portable(path) { return path.replaceAll('\\', '/'); }
 
 function safeGameDirectory(gameId, root) {
@@ -106,6 +142,7 @@ export async function packageSdkGame(gameId, {
                 files: checksums.entries.length,
                 totalBytes: checksums.totalBytes,
                 reused: true,
+                moveMethod: 'reused',
                 validation: { warnings: validation.warnings.length, passed: validation.passed.length },
                 tests: tests?.summary || null,
             };
@@ -127,7 +164,7 @@ export async function packageSdkGame(gameId, {
         };
         await writeFile(join(tempDirectory, 'hanpann-package.json'), `${JSON.stringify(metadata, null, 2)}\n`, 'utf8');
         await writeFile(join(tempDirectory, 'checksums.sha256'), `${contentIdentity}\n`, 'utf8');
-        await rename(tempDirectory, finalDirectory);
+        const moved = await moveDirectory(tempDirectory, finalDirectory);
         return {
             gameId,
             packageDirectory: finalDirectory,
@@ -136,6 +173,15 @@ export async function packageSdkGame(gameId, {
             files: checksums.entries.length,
             totalBytes: checksums.totalBytes,
             reused: false,
+            // 'rename' (atomic move) or 'copy' (fallback when the build directory was locked).
+            moveMethod: moved.method,
+            ...(moved.method === 'copy' ? {
+                moveFallback: {
+                    renameError: moved.renameError,
+                    buildDirectoryRemoved: moved.sourceRemoved,
+                    ...(moved.sourceRemoved ? {} : { leftoverBuildDirectory: portable(relative(projectRoot, tempDirectory)) }),
+                },
+            } : {}),
             validation: { warnings: validation.warnings.length, passed: validation.passed.length },
             tests: tests?.summary || null,
         };

@@ -1,6 +1,6 @@
 # Release checklist
 
-This repository is prepared for the first public `hanpann-mcp@0.2.0` release. A prepared tarball is not evidence of an npm publication. Check the name, owner and version in the live registry before publishing.
+This repository is prepared for the `hanpann-mcp@0.2.1` patch release. `0.2.0` is already published; do not republish or overwrite it. A prepared tarball is not evidence of an npm publication. Check the name, owner and version in the live registry before publishing.
 
 ## 1. Validate this public repository
 
@@ -37,7 +37,7 @@ If login is required, run `npm.cmd login` and complete the official browser flow
 
 ```powershell
 npm.cmd publish --access public
-npm.cmd view hanpann-mcp@0.2.0 name version dist.integrity dist.tarball --json
+npm.cmd view hanpann-mcp@0.2.1 name version dist.integrity dist.tarball --json
 npm.cmd view hanpann-mcp dist-tags --json
 ```
 
@@ -47,6 +47,6 @@ Complete any 2FA/passkey prompt yourself. Do not set `latest` or announce the re
 
 - Record the actual GitHub commit, CI results, npm version/integrity and clean-install result.
 - Change README wording from release target to released only after registry confirmation.
-- Create a `v0.2.0` Git tag on the tested release commit after publication.
+- Create a `v0.2.1` Git tag on the tested release commit after publication.
 - Update the installation webpage and discovery listings afterward; do not deploy the private platform as part of this release.
 - Submission, hosted pages, creator statistics and ad revenue sharing remain roadmap features until separately implemented.
