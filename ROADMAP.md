@@ -1,6 +1,6 @@
 # Hanpann Creator roadmap
 
-## Available in the 0.2.0 release candidate
+## Available in the 0.2.1 release candidate
 
 - SDK v1 Engine/UI/JSON state/manifest contract and a minimal public development workspace.
 - Local starter creation, manifest sync, structural checks and isolated preview.

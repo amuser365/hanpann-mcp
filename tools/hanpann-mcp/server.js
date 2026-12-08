@@ -36,7 +36,7 @@ function safe(handler) {
 }
 
 export function buildHanpannMcpServer() {
-    const server = new McpServer({ name: 'hanpann-creator', version: '0.2.0' });
+    const server = new McpServer({ name: 'hanpann-creator', version: '0.2.1' });
 
     server.registerTool('hanpann_catalog', {
         title: 'Hanpann SDK catalog',
@@ -109,7 +109,7 @@ export function buildHanpannMcpServer() {
 }
 
 export function startHanpannMcpServer() {
-    console.error('Hanpann Creator MCP 0.2.0 listening on stdio.');
+    console.error('Hanpann Creator MCP 0.2.1 listening on stdio.');
     return serveStdio(() => buildHanpannMcpServer());
 }
 
