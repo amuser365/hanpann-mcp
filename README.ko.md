@@ -44,7 +44,7 @@ npm run sdk:package -- my-first-game
 | `hanpann_test` | 검사와 게임 테스트 실행 |
 | `hanpann_package` | SHA-256 체크섬을 포함한 로컬 패키지 생성 |
 
-Claude Code·Cursor 설정은 [연결 가이드](./docs/CLIENT_SETUP.md)를 참고한다. SDK는 1.0.0, MCP 서버는 0.2.0이다. npm 공개 대상 버전은 `hanpann-mcp@0.2.0`이며, 공개 확인 전에는 로컬 빌드 실행 파일로 연결한다.
+Claude Code·Cursor 설정은 [연결 가이드](./docs/CLIENT_SETUP.md)를 참고한다. SDK는 1.0.0, MCP 서버는 0.2.0이다. `hanpann-mcp@0.2.0`은 [npm에 공개되어 있다](https://www.npmjs.com/package/hanpann-mcp). `HANPANN_ROOT`를 SDK 작업공간으로 지정하고 `npx -y hanpann-mcp@0.2.0`으로 연결할 수 있다. 공개된 패키지를 새로 설치하는 검사는 Windows·Linux에서 모두 통과했다. 실제 호스트 앱의 승인·호출과 브라우저 렌더링은 별도로 확인한다.
 
 ## 한판으로 이어지는 방향
 

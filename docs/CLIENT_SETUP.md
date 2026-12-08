@@ -40,14 +40,14 @@ HANPANN_ROOT = "/absolute/path/to/hanpann-mcp"
 
 Merge with your existing configuration rather than replacing it. Do not use Codex plugin-only variables in Claude Code or Cursor.
 
-## After npm publication
+## Published npm package
 
-Once `hanpann-mcp@0.2.0` is actually available, you can run the server with `npx -y hanpann-mcp@0.2.0` and the same `HANPANN_ROOT`. Windows hosts may require `cmd /c npx` for `.cmd` launchers. The absolute Node entrypoint above avoids that launcher difference.
+`hanpann-mcp@0.2.0` is published on npm. You can run the server with `npx -y hanpann-mcp@0.2.0` and the same `HANPANN_ROOT`. Windows hosts may require `cmd /c npx` for `.cmd` launchers. The absolute Node entrypoint above avoids that launcher difference.
 
 The tarball does not create a full SDK workspace. Keep using this public clone for the SDK interfaces and browser preview; npm publication does not make a local stdio process available to remote/mobile clients.
 
 ## Checks and removal
 
-`npm run mcp:package-smoke` installs the tarball separately and runs three configurations. A successful result proves the protocol and example commands, not a host app's approval UI or browser rendering.
+`npm run mcp:package-smoke` installs a local source tarball separately and runs three configurations. Add `-- --published` to download and verify the exact npm release instead; release 0.2.0 passed on Windows and Linux. A successful result proves the protocol and example commands, not a host app's approval UI or browser rendering.
 
 To remove a connection, remove only `hanpann-creator` from the host configuration and reconnect. To update, fetch a reviewed release, reinstall dependencies, rebuild and reconnect. Check the runtime version with `hanpann_catalog`.

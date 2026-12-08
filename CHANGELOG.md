@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — release candidate
+## 0.2.0 — 2026-12-08
 
 - Six local stdio MCP tools for the Hanpann SDK v1 creator workflow.
 - Starter templates, structural validation, preview route/server support and fixed local tests.

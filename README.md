@@ -54,7 +54,7 @@ Add this server to Claude Code's project `.mcp.json`. For Cursor use `.cursor/mc
 
 On Windows, forward slashes work, including in paths with spaces. Follow the host's project trust and MCP approval prompts. Start by asking: "Call hanpann_catalog with include_games=false and tell me the SDK version and templates."
 
-The npm release target is `hanpann-mcp@0.2.0`. Until that version is visible on npm, use the cloned repository's built entrypoint above. After publication, a version-pinned stdio command can use `npx -y hanpann-mcp@0.2.0` with `HANPANN_ROOT` pointing to your SDK workspace. The npm tarball contains the server and templates; cloning this public repository supplies the development workspace and browser preview files. Installing the npm package alone does not create a workspace.
+`hanpann-mcp@0.2.0` is [published on npm](https://www.npmjs.com/package/hanpann-mcp). Run the version-pinned stdio server with `npx -y hanpann-mcp@0.2.0` and `HANPANN_ROOT` pointing to your SDK workspace. The npm tarball contains the server and templates; cloning this public repository supplies the development workspace and browser preview files. Installing the npm package alone does not create a workspace.
 
 ## Tools
 
@@ -89,10 +89,11 @@ Hanpann's direction is informed by web-game platforms such as CrazyGames and Pok
 npm test
 npm run build
 npm run mcp:package-smoke
+npm run mcp:package-smoke -- --published
 npm run check:release
 ```
 
-The tarball smoke test installs into a temporary directory and exercises cwd discovery and the Claude Code/Cursor JSON examples with all six tools, duplicate-create rejection, game tests and payload checksums. It uses the official MCP client SDK and does not launch host apps. Browser rendering and each host's approval flow require separate checks.
+The tarball smoke test installs into a temporary directory and exercises cwd discovery and the Claude Code/Cursor JSON examples with all six tools, duplicate-create rejection, game tests and payload checksums. It uses the official MCP client SDK and does not launch host apps. `--published` downloads the exact released version from npm before running the same checks. The published 0.2.0 package passed this workflow on Windows and Linux. Browser rendering and each host's approval flow require separate checks.
 
 ## License
 
