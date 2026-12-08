@@ -136,7 +136,10 @@ async function verifyConnection({ profile, server, cwd, workspace, gameId }) {
 }
 
 await mkdir(packOutput, { recursive: true });
-const packed = await runNpm(['pack', '--json', '--pack-destination', packOutput], {
+const packageManifest = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
+const registryPackage = process.argv.includes('--published')
+    ? `${packageManifest.name}@${packageManifest.version}` : null;
+const packed = await runNpm(['pack', ...(registryPackage ? [registryPackage] : []), '--json', '--pack-destination', packOutput], {
     cwd: packageRoot,
     windowsHide: true,
     maxBuffer: 10 * 1024 * 1024,
@@ -185,6 +188,7 @@ try {
         ok: true,
         tarball: tarball.replaceAll('\\', '/'),
         packageBytes: packReport[0].size,
+        ...(registryPackage && { registryPackage, integrity: packReport[0].integrity }),
         files: packReport[0].files.length,
         verification: 'MCP SDK using client configuration examples; host applications are not launched',
         profiles,

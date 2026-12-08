@@ -1,0 +1,28 @@
+name: Verify published npm package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-published.yml'
+      - 'scripts/smoke-hanpann-mcp-package.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read published version and integrity
+        run: npm view hanpann-mcp@0.2.0 name version dist.integrity dist.tarball gitHead --json
+      - name: Read latest tag
+        run: npm view hanpann-mcp dist-tags --json
+      - run: npm install
+      - name: Install published tarball and exercise all six tools
+        run: npm run mcp:package-smoke -- --published
