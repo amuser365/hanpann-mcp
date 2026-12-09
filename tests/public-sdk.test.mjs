@@ -63,7 +63,7 @@ test('duplicate and traversal creation are rejected without overwriting a game',
 test('the public source server exposes six tools and a working read-only catalog', async () => {
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     const server = buildHanpannMcpServer();
-    const client = new Client({ name: 'hanpann-public-test', version: '0.2.1' });
+    const client = new Client({ name: 'hanpann-public-test', version: '0.2.2' });
     try {
         await server.connect(serverTransport);
         await client.connect(clientTransport);
@@ -138,4 +138,28 @@ test('package results report how the build directory was moved', async () => {
         assert.equal(again.moveMethod, 'reused');
         assert.equal(again.packageHash, first.packageHash);
     });
+});
+
+test('the stdio server exits when the host closes stdin, even while a preview holds the event loop', async () => {
+    const { spawn } = await import('node:child_process');
+    const serverUrl = new URL('../tools/hanpann-mcp/server.js', import.meta.url).href;
+    // The interval stands in for a running preview server; the exit handler is where previews are stopped.
+    const script = `import { startHanpannMcpServer } from ${JSON.stringify(serverUrl)};
+setInterval(() => {}, 1000);
+process.on('exit', () => process.stderr.write('EXIT_HANDLER_RAN\\n'));
+startHanpannMcpServer();`;
+    const child = spawn(process.execPath, ['--input-type=module', '-e', script], { stdio: ['pipe', 'ignore', 'pipe'] });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    await new Promise((resolveReady, reject) => {
+        const timer = setTimeout(() => reject(new Error(`server did not start: ${stderr}`)), 10000);
+        child.stderr.on('data', () => { if (stderr.includes('listening on stdio')) { clearTimeout(timer); resolveReady(); } });
+    });
+    child.stdin.end();
+    const code = await new Promise((resolveExit, reject) => {
+        const timer = setTimeout(() => { child.kill(); reject(new Error('server kept running after stdin closed')); }, 5000);
+        child.once('exit', (exitCode) => { clearTimeout(timer); resolveExit(exitCode); });
+    });
+    assert.equal(code, 0);
+    assert.match(stderr, /EXIT_HANDLER_RAN/);
 });

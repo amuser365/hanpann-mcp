@@ -75,7 +75,7 @@ export async function catalogHanpann({ includeGames = true, root = HANPANN_ROOT,
     }) : undefined;
     return {
         sdkVersion: '1.0.0',
-        mcpVersion: '0.2.1',
+        mcpVersion: '0.2.2',
         supportedCategories: SUPPORTED_CATEGORIES,
         templates,
         sdkGameCount: manifests.length,

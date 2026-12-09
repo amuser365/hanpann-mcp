@@ -21,7 +21,7 @@ button { font: inherit; }
 .preview-workspace { min-height: 620px; padding: 22px; overflow: auto; border: 1px solid #274658; border-radius: 16px; background: rgba(3, 12, 18, .72); display: flex; justify-content: center; align-items: flex-start; }
 .preview-viewport { width: min(100%, 1120px); min-height: 560px; border: 1px solid #34576a; border-radius: 14px; overflow: hidden; background: #0b1a22; box-shadow: 0 18px 70px rgba(0,0,0,.4); transition: width .2s ease; }
 .preview-viewport[data-size="mobile"] { width: 390px; min-height: 720px; }
-.preview-game { width: 100%; min-height: inherit; display: flex; align-items: center; justify-content: center; }
+.preview-game { container-type: inline-size; width: 100%; min-height: inherit; display: flex; align-items: center; justify-content: center; }
 
 .preview-inspector, .preview-errors { max-width: 1180px; margin: 16px auto 0; border: 1px solid #274658; border-radius: 12px; padding: 14px 16px; background: #0c202c; }
 .preview-inspector { display: grid; grid-template-columns: auto auto 1fr; gap: 14px 24px; align-items: start; }

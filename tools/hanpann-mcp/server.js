@@ -36,7 +36,7 @@ function safe(handler) {
 }
 
 export function buildHanpannMcpServer() {
-    const server = new McpServer({ name: 'hanpann-creator', version: '0.2.1' });
+    const server = new McpServer({ name: 'hanpann-creator', version: '0.2.2' });
 
     server.registerTool('hanpann_catalog', {
         title: 'Hanpann SDK catalog',
@@ -109,7 +109,11 @@ export function buildHanpannMcpServer() {
 }
 
 export function startHanpannMcpServer() {
-    console.error('Hanpann Creator MCP 0.2.1 listening on stdio.');
+    console.error('Hanpann Creator MCP 0.2.2 listening on stdio.');
+    // A host closes stdin to shut a stdio server down. A running preview keeps the event loop alive,
+    // so exit explicitly; the exit handler in preview-sdk-game.mjs then stops the preview servers.
+    process.stdin.once('end', () => process.exit(0));
+    process.stdin.once('close', () => process.exit(0));
     return serveStdio(() => buildHanpannMcpServer());
 }
 
