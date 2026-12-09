@@ -88,7 +88,7 @@ async function verifyConnection({ profile, server, cwd, workspace, gameId }) {
     });
     let stderr = '';
     transport.stderr?.on('data', (chunk) => { stderr = (stderr + chunk.toString()).slice(-8192); });
-    const client = new Client({ name: `hanpann-${profile}-smoke`, version: '0.2.1' });
+    const client = new Client({ name: `hanpann-${profile}-smoke`, version: '0.2.2' });
     try {
         await client.connect(transport, { timeout: 15_000 });
         const listed = await client.listTools();
@@ -102,7 +102,7 @@ async function verifyConnection({ profile, server, cwd, workspace, gameId }) {
 
         const catalog = await call('hanpann_catalog', { include_games: false });
         assert.equal(catalog.sdkVersion, '1.0.0');
-        assert.equal(catalog.mcpVersion, '0.2.1');
+        assert.equal(catalog.mcpVersion, '0.2.2');
         assert.deepEqual(catalog.templates, ['native-basic']);
         const createArgs = {
             game_id: gameId, name_ko: '클라이언트 탭', name_en: 'Client Tap',

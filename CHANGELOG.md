@@ -1,6 +1,20 @@
 # Changelog
 
-## 0.2.1 — release candidate
+## 0.2.2 — release candidate
+
+Patch release from the first browser check of the preview and host shutdown.
+
+### Fixed
+
+- The MCP server now exits when the host closes stdin, which also stops any preview server it started. Before, a running preview kept the server alive after the host disconnected, so the Vite preview stayed up on its port.
+- The starter template sizes its padding and text with container query units (`cqi`, with a `vw` fallback), and the preview frame is a size container. In the 390px mobile frame of a wide window the title no longer grows to 64px and gets cut off.
+- The preview page uses an inline icon instead of `/favicon.svg`, which does not exist in an SDK workspace and logged a 404.
+
+### Documentation
+
+- The release docs name 0.2.1 as published and 0.2.2 as the release target, and show the macOS/Linux launcher `sh -c 'cd /tmp && exec npx -y hanpann-mcp@0.2.2'`.
+
+## 0.2.1 — 2026-12-09
 
 Patch release from the first real Claude Code host verification of 0.2.0 on Windows.
 

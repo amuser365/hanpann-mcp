@@ -54,7 +54,7 @@ Add this server to Claude Code's project `.mcp.json`. For Cursor use `.cursor/mc
 
 On Windows, forward slashes work, including in paths with spaces. Follow the host's project trust and MCP approval prompts. Start by asking: "Call hanpann_catalog with include_games=false and tell me the SDK version and templates."
 
-`hanpann-mcp@0.2.0` is [published on npm](https://www.npmjs.com/package/hanpann-mcp); the release target is `hanpann-mcp@0.2.1`. Once 0.2.1 is visible on npm, run the version-pinned stdio server with `npx -y hanpann-mcp@0.2.1` and `HANPANN_ROOT` pointing to your SDK workspace. On Windows, do not launch `npx` from inside this clone: its package name is also `hanpann-mcp`, so `npx` resolves the unbuilt local package and the server exits immediately. Use `cmd /c "cd /d %TEMP% && npx -y hanpann-mcp@0.2.1"` or the built entrypoint. The npm tarball contains the server and templates; cloning this public repository supplies the development workspace and browser preview files. Installing the npm package alone does not create a workspace.
+`hanpann-mcp@0.2.1` is [published on npm](https://www.npmjs.com/package/hanpann-mcp); the release target is `hanpann-mcp@0.2.2`. Once 0.2.2 is visible on npm, run the version-pinned stdio server with `npx -y hanpann-mcp@0.2.2` and `HANPANN_ROOT` pointing to your SDK workspace. On Windows, do not launch `npx` from inside this clone: its package name is also `hanpann-mcp`, so `npx` resolves the unbuilt local package and the server exits immediately. Use `cmd /c "cd /d %TEMP% && npx -y hanpann-mcp@0.2.2"` or the built entrypoint. The npm tarball contains the server and templates; cloning this public repository supplies the development workspace and browser preview files. Installing the npm package alone does not create a workspace.
 
 ## Tools
 
@@ -67,7 +67,7 @@ On Windows, forward slashes work, including in paths with spaces. Follow the hos
 | `hanpann_test` | Run validation and fixed local game tests |
 | `hanpann_package` | Build a local package with SHA-256 checksums |
 
-The current SDK version is `1.0.0`; the MCP server version is `0.2.1`. `hanpann_preview` defaults to `start_server=false`, which prepares a route only. Use `start_server=true` to start a server while keeping the MCP connection open.
+The current SDK version is `1.0.0`; the MCP server version is `0.2.2`. `hanpann_preview` defaults to `start_server=false`, which prepares a route only. Use `start_server=true` to start a server while keeping the MCP connection open.
 
 ## From a game to a playable page
 

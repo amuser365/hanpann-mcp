@@ -19,7 +19,7 @@ Call hanpann_catalog with include_games=false.
 Report the SDK version and available templates.
 ```
 
-Expect SDK `1.0.0`, MCP `0.2.1` and `native-basic`.
+Expect SDK `1.0.0`, MCP `0.2.2` and `native-basic`.
 
 Then ask the assistant to call `hanpann_create_game` with a unique `game_id`, Korean/English names and a category; validate it; preview it; run `hanpann_test`; and call `hanpann_package` only after tests pass. Existing games are not overwritten.
 
@@ -42,15 +42,17 @@ Merge with your existing configuration rather than replacing it. Do not use Code
 
 ## Published npm package
 
-`hanpann-mcp@0.2.0` is published on npm; `0.2.1` is the release target. Once `hanpann-mcp@0.2.1` is visible on npm, you can run the server with `npx -y hanpann-mcp@0.2.1` and the same `HANPANN_ROOT`. Windows hosts may require `cmd /c npx` for `.cmd` launchers. The absolute Node entrypoint above avoids that launcher difference.
+`hanpann-mcp@0.2.1` is published on npm; `0.2.2` is the release target. Once `hanpann-mcp@0.2.2` is visible on npm, you can run the server with `npx -y hanpann-mcp@0.2.2` and the same `HANPANN_ROOT`. Windows hosts may require `cmd /c npx` for `.cmd` launchers. The absolute Node entrypoint above avoids that launcher difference.
 
 Do not start `npx` with this clone as the working directory. Its own package name is `hanpann-mcp`, so `npx` resolves the unbuilt local package instead of the registry version and the server exits at once (the host reports `CONNECTION_CLOSED`). Hosts usually start servers in the project folder, so on Windows use:
 
 ```powershell
-claude mcp add --scope local --env "HANPANN_ROOT=D:/path/to/hanpann-mcp" --transport stdio hanpann-creator -- cmd /c "cd /d %TEMP% && npx -y hanpann-mcp@0.2.1"
+claude mcp add --scope local --env "HANPANN_ROOT=D:/path/to/hanpann-mcp" --transport stdio hanpann-creator -- cmd /c "cd /d %TEMP% && npx -y hanpann-mcp@0.2.2"
 ```
 
-For Cursor, the equivalent `args` are `["/c", "cd /d %TEMP% && npx -y hanpann-mcp@0.2.1"]`.
+For Cursor, the equivalent `args` are `["/c", "cd /d %TEMP% && npx -y hanpann-mcp@0.2.2"]`.
+
+On macOS and Linux, start it from `/tmp` the same way: `sh -c 'cd /tmp && exec npx -y hanpann-mcp@0.2.2'` (Cursor `command` `sh`, `args` `["-c", "cd /tmp && exec npx -y hanpann-mcp@0.2.2"]`).
 
 The tarball does not create a full SDK workspace. Keep using this public clone for the SDK interfaces and browser preview; npm publication does not make a local stdio process available to remote/mobile clients.
 

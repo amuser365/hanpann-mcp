@@ -44,7 +44,7 @@ npm run sdk:package -- my-first-game
 | `hanpann_test` | 검사와 게임 테스트 실행 |
 | `hanpann_package` | SHA-256 체크섬을 포함한 로컬 패키지 생성 |
 
-Claude Code·Cursor 설정은 [연결 가이드](./docs/CLIENT_SETUP.md)를 참고한다. SDK는 1.0.0, MCP 서버는 0.2.1이다. `hanpann-mcp@0.2.0`은 [npm에 공개되어 있고](https://www.npmjs.com/package/hanpann-mcp) 공개 대상 버전은 `hanpann-mcp@0.2.1`이다. 0.2.1이 npm에 보이면 `HANPANN_ROOT`를 SDK 작업공간으로 지정하고 `npx -y hanpann-mcp@0.2.1`으로 연결한다. 실제 호스트 앱의 승인·호출과 브라우저 렌더링은 별도로 확인한다. Windows에서는 이 저장소 안에서 `npx`를 실행하지 않는다. 패키지 이름이 같아 빌드되지 않은 로컬 패키지를 찾고 서버가 바로 종료된다. `cmd /c "cd /d %TEMP% && npx -y hanpann-mcp@0.2.1"` 또는 빌드된 실행 파일을 사용한다.
+Claude Code·Cursor 설정은 [연결 가이드](./docs/CLIENT_SETUP.md)를 참고한다. SDK는 1.0.0, MCP 서버는 0.2.2이다. `hanpann-mcp@0.2.1`은 [npm에 공개되어 있고](https://www.npmjs.com/package/hanpann-mcp) 공개 대상 버전은 `hanpann-mcp@0.2.2`이다. 0.2.2이 npm에 보이면 `HANPANN_ROOT`를 SDK 작업공간으로 지정하고 `npx -y hanpann-mcp@0.2.2`으로 연결한다. 실제 호스트 앱의 승인·호출과 브라우저 렌더링은 별도로 확인한다. Windows에서는 이 저장소 안에서 `npx`를 실행하지 않는다. 패키지 이름이 같아 빌드되지 않은 로컬 패키지를 찾고 서버가 바로 종료된다. `cmd /c "cd /d %TEMP% && npx -y hanpann-mcp@0.2.2"` 또는 빌드된 실행 파일을 사용한다.
 
 ## 한판으로 이어지는 방향
 

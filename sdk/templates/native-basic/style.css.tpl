@@ -1,7 +1,9 @@
+/* cqi follows the game container (the preview frame); the vw line is the fallback. Without a container, cqi matches the viewport. */
 .sdk-starter {
     width: min(100%, 680px);
     margin: auto;
     padding: clamp(24px, 6vw, 64px);
+    padding: clamp(24px, 6cqi, 64px);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 24px;
     color: #f4fbff;
@@ -19,12 +21,14 @@
 .sdk-starter h2 {
     margin: 8px 0 24px;
     font-size: clamp(2rem, 8vw, 4rem);
+    font-size: clamp(2rem, 8cqi, 4rem);
 }
 
 .sdk-starter output {
     display: block;
     margin-bottom: 24px;
     font-size: clamp(1.5rem, 6vw, 3rem);
+    font-size: clamp(1.5rem, 6cqi, 3rem);
     font-weight: 900;
 }
 
